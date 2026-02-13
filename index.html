@@ -77,6 +77,54 @@
   </div>
   <button class="btn" onclick="launchHearts()">Дружба на максимум! 🚀</button>
   <div class="hearts" id="hearts"></div>
+<!-- Фиксированный плеер -->
+<div id="musicPlayer" style="
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(45deg, #1c4b37, #1c4b37);
+    padding: 12px 18px;
+    border-radius: 50px;
+    box-shadow: 0 8px 25px rgba(21, 49, 29, 0.4);
+    color: white;
+    font-size: 14px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+">
+    <button id="playPauseBtn" style="
+        border: none;
+        background: white;
+        color: #1c4b37;
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        cursor: pointer;
+        font-size: 18px;
+    ">▶</button>
+
+    <button id="nextBtn" style="
+        border: none;
+        background: rgba(255,255,255,0.2);
+        color: white;
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        cursor: pointer;
+        font-size: 16px;
+    ">⏭</button>
+
+    <span id="trackName">Трек 1</span>
+
+    <!-- Регулятор громкости -->
+    <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.5"
+        style="width: 100px; accent-color: #ffffff;">
+
+</div>
+
+<audio id="backgroundMusic" loop preload="auto"></audio>
 
   <script>
     function launchHearts() {
@@ -96,6 +144,75 @@
       btn.textContent = 'Ты лучший, Семён! 💥';
       setTimeout(() => { btn.textContent = 'Дружба forever! 🤝'; }, 2000);
     }
+    // === МУЗЫКАЛЬНЫЙ ПЛЕЕР ===
+const audio = document.getElementById('backgroundMusic');
+const playPauseBtn = document.getElementById('playPauseBtn');
+const nextBtn = document.getElementById('nextBtn');
+const volumeSlider = document.getElementById('volumeSlider');
+const trackNameSpan = document.getElementById('trackName');
+
+// Список треков
+const tracks = [
+    { src: 'music/1.mp3', title: '100bars' },
+    { src: 'music/2.mp3', title: 'caspийскийгрух' },
+    { src: 'music/3.mp3', title: 'вижудажечерезочки' }
+];
+
+let currentTrackIndex = 0;
+let isPlaying = false;
+
+// Загрузка трека
+function loadTrack(index) {
+    const track = tracks[index];
+    audio.src = track.src;
+    trackNameSpan.textContent = track.title;
+    audio.load();
+}
+
+loadTrack(currentTrackIndex);
+audio.volume = 0.5;
+
+// Play/Pause
+playPauseBtn.addEventListener('click', () => {
+    if (isPlaying) {
+        audio.pause();
+    } else {
+        audio.play().catch(() => {});
+    }
+});
+
+// Следующий трек
+nextBtn.addEventListener('click', () => {
+    currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
+    loadTrack(currentTrackIndex);
+    if (isPlaying) {
+        audio.play().catch(() => {});
+    }
+});
+
+// Обновление кнопки при play/pause
+audio.addEventListener('play', () => {
+    isPlaying = true;
+    playPauseBtn.textContent = '⏸';
+});
+
+audio.addEventListener('pause', () => {
+    isPlaying = false;
+    playPauseBtn.textContent = '▶';
+});
+
+// Громкость (0.0–1.0)
+volumeSlider.addEventListener('input', () => {
+    audio.volume = volumeSlider.value; // значение range сразу подходит как volume[web:49][web:51][web:52]
+});
+
+// Автозапуск после первого клика по странице (если нужно)
+document.addEventListener('click', () => {
+    if (!isPlaying && audio.paused) {
+        audio.play().catch(() => {});
+    }
+}, { once: true });
+    </script>
   </script>
 </body>
 </html>
