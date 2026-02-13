@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Семену от Артёма 💪 14.02</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff6b9d, #c44569, #f7931e);
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: white; text-align: center; overflow-x: hidden;
+    }
+    h1 { font-size: 2.5em; margin-bottom: 0.5em; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+    .subtitle { font-size: 1.2em; margin-bottom: 1em; opacity: 0.9; }
+    .message {
+      max-width: 90%; font-size: 1.1em; line-height: 1.4; margin-bottom: 2em;
+      animation: fadeIn 1s ease-in;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .gifts {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 1em; max-width: 90%; margin-bottom: 2em;
+    }
+    .gift { width: 80px; height: 80px; object-fit: cover; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+    .chamomile { border-color: #ffd700; transform: scale(1.1); }
+    .btn {
+      background: linear-gradient(45deg, #ff4757, #ff6b9d); color: white; border: none;
+      padding: 1em 2em; font-size: 1.2em; border-radius: 50px; cursor: pointer;
+      transition: all 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+    .hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+    .heart {
+      position: absolute; font-size: 20px; color: #ff69b4; animation: float 3s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 2em; } .gift { width: 60px; height: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Семену от Артёма! 🥳</h1>
+  <p class="subtitle">С 14 февраля, бро! Просто чтобы напомнить — ты лучший друг ever.</p>
+  <p class="message">
+    Спасибо за все наши приключения: от ночных сессий в dota2 до пончиков и тундры.<br>
+    Пусть год будет полон роз, вкусняшек и Nolik-уровня позитива!<br>
+    Дружба forever! 🤝
+  </p>
+  <div class="gifts">
+    <!-- 11 роз -->
+    <img src="rose1.png" alt="🌹" class="gift">
+    <img src="rose2.png" alt="🌹" class="gift">
+    <img src="rose3.png" alt="🌹" class="gift">
+    <img src="rose1.png" alt="🌹" class="gift">
+    <img src="rose2.png" alt="🌹" class="gift">
+    <img src="rose3.png" alt="🌹" class="gift">
+     <img src="rose1.png" alt="🌹" class="gift">
+    <img src="rose2.png" alt="🌹" class="gift">
+    <img src="rose3.png" alt="🌹" class="gift">
+    <img src="rose1.png" alt="🌹" class="gift">
+    <img src="rose2.png" alt="🌹" class="gift">
+    <!-- 1 ромашка -->
+    <img src="romashka.png" alt="🌼" class="gift chamomile">
+    <!-- Пончик -->
+    <img src="ponchik.png" alt="🍩" class="gift">
+    <!-- Водка Тундра -->
+    <img src="vodka.png" alt="Водка Тундра" class="gift">
+    <!-- Нолик из Фиксиков -->
+    <img src="nolik.png" alt="Нолик" class="gift">
+  </div>
+  <button class="btn" onclick="launchHearts()">Дружба на максимум! 🚀</button>
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    function launchHearts() {
+      const heartsContainer = document.getElementById('hearts');
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.className = 'heart';
+          heart.innerHTML = ['🤍', '💛', '🧡', '🤎'][Math.floor(Math.random() * 4)];
+          const offset = (Math.random() - 0.5) * 100;
+          heart.style.left = `calc(50% + ${offset}px)`;
+          heartsContainer.appendChild(heart);
+          setTimeout(() => heart.remove(), 3000);
+        }, i * 100);
+      }
+      const btn = event.target;
+      btn.textContent = 'Ты лучший, Семён! 💥';
+      setTimeout(() => { btn.textContent = 'Дружба forever! 🤝'; }, 2000);
+    }
+  </script>
+</body>
+</html>
